@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16
+    container_name: opspilot-db
+    environment:
+      POSTGRES_USER: opspilot
+      POSTGRES_PASSWORD: opspilot
+      POSTGRES_DB: opspilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - opspilot_pg:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    container_name: opspilot-redis
+    ports:
+      - "6379:6379"
+
+  otel-collector:
+    image: otel/opentelemetry-collector:0.96.0
+    container_name: opspilot-otel
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "4317:4317"
+
+  api:
+    build:
+      context: .
+      dockerfile: src/OpsPilot.Api/Dockerfile
+    container_name: opspilot-api
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=db;Port=5432;Database=opspilot;Username=opspilot;Password=opspilot
+      Redis__Connection: redis:6379
+      Jwt__Issuer: OpsPilot
+      Jwt__Audience: OpsPilot
+      Jwt__Key: "CHANGE_ME_TO_A_LONG_RANDOM_SECRET_32+_CHARS"
+      AdminSeed__Username: admin
+      AdminSeed__Password: admin123!
+      AdminSeed__Role: Admin
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+      - redis
+      - otel-collector
+
+volumes:
+  opspilot_pg:
