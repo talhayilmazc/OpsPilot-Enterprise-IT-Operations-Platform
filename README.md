@@ -23,39 +23,9 @@ Can it be scaled and monitored?
 This is not a CRUD demo — this is how production IT & DevOps platforms are built.
 
 🏗 Architecture
-┌───────────────┐
-│   Frontend    │
-│  (future UI)  │
-└───────┬───────┘
-        │ REST
-        ▼
-┌──────────────────────────┐
-│      OpsPilot API         │
-│  .NET 8 Web API           │
-│                           │
-│  ┌──────────────┐        │
-│  │  Auth & RBAC │        │
-│  ├──────────────┤        │
-│  │  Tickets     │        │
-│  ├──────────────┤        │
-│  │  Audit Logs  │        │
-│  ├──────────────┤        │
-│  │ SLA Jobs     │        │
-│  └──────────────┘        │
-└───────┬───────────┬──────┘
-        │           │
-        ▼           ▼
-┌──────────────┐  ┌───────────────┐
-│ PostgreSQL   │  │ Redis         │
-│ (System of   │  │ (Refresh      │
-│ record)      │  │  Tokens)      │
-└──────────────┘  └───────────────┘
-        │
-        ▼
-┌──────────────────┐
-│ OpenTelemetry     │
-│ (Tracing + Logs)  │
-└──────────────────┘
+                                                                                                        -> PostgreSQL (System of record)
+Frontend (future UI) -> OpsPilot API.NET 8 Web API  ->  Auth & RBAC + Tickets + Audit Logs + SLA Jobs                                      -> OpenTelemetry (Tracing + Logs)  
+         REST                                                                                           -> Redis (Refresh tokens)
 
 🔐 Security Model
 Layer	How it is protected
@@ -219,3 +189,4 @@ GitHub: https://github.com/talhayilmazc
 
 
 LinkedIn: https://linkedin.com/in/talha-yilmaz-38a13a225
+
