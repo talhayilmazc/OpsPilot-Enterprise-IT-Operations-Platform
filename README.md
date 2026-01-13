@@ -4,7 +4,6 @@ Enterprise-grade IT Operations & Incident Management Platform
 
 A production-ready .NET 8 backend demonstrating how modern enterprises build secure, observable, auditable and scalable internal platforms.
 
-<p align="center"> <img src="https://raw.githubusercontent.com/talhayilmazc/opspilot/main/docs/banner.png" width="800"/> </p>
 🧠 What is OpsPilot?
 
 OpsPilot is a real-world backend system that models how banks, telecoms and SaaS companies run their production operations:
@@ -217,5 +216,6 @@ This is exactly what companies like CRSOFT, Hub Energy, Kron, banks, fintechs, S
 Talha Yılmaz
 IT Operations & Software Engineer
 GitHub: https://github.com/talhayilmazc
+
 
 LinkedIn: https://linkedin.com/in/talha-yilmaz-38a13a225
